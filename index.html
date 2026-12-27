@@ -4,19 +4,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXUS | Intelligent Home & Remote Work Studio</title>
-<meta name="description" content="NEXUS — an intelligent luxury residence designed for research, remote work, entertainment, and modern living.">
+<title>NEXUS | A Study in Intelligent Living</title>
+<meta name="description" content="NEXUS is an evolving personal exploration of intelligent environments, productivity, technology, research and design.">
 
 <style>
 :root {
   --black: #05070c;
-  --navy: #091326;
-  --deep-blue: #101f38;
-  --steel: #526985;
-  --ice: #b9d8f5;
-  --white: #f3f6fb;
-  --muted: #9aa9bb;
-  --line: rgba(185,216,245,.17);
+  --navy: #0a1426;
+  --midnight: #101e36;
+  --steel: #627994;
+  --ice: #c3def8;
+  --white: #f1f5fa;
+  --muted: #9aaabe;
+  --line: rgba(195,222,248,.17);
 }
 
 * { box-sizing: border-box; }
@@ -27,398 +27,466 @@ body {
   margin: 0;
   background: var(--black);
   color: var(--white);
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-family: "Segoe UI", Arial, sans-serif;
 }
 
-button { font: inherit; }
+a { color: inherit; text-decoration: none; }
 
 header {
   position: sticky;
   top: 0;
-  z-index: 20;
-  background: rgba(5,7,12,.94);
+  z-index: 10;
+  background: rgba(5,7,12,.93);
   backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--line);
 }
 
-.navbar {
-  max-width: 1440px;
+.nav {
+  max-width: 1450px;
   margin: auto;
-  padding: 19px 5%;
+  padding: 20px 6%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 25px;
 }
 
-.logo {
-  font-size: 25px;
-  font-weight: 800;
-  letter-spacing: 7px;
+.brand {
   color: var(--ice);
+  font-size: 24px;
+  letter-spacing: 8px;
+  font-weight: 750;
 }
 
-.logo small {
+.brand span {
   display: block;
+  color: var(--muted);
   font-size: 9px;
   letter-spacing: 3px;
-  color: var(--muted);
+  font-weight: 400;
   margin-top: 5px;
-  font-weight: 500;
 }
 
 .nav-links {
   display: flex;
-  gap: 27px;
   flex-wrap: wrap;
+  gap: 26px;
 }
 
 .nav-links a {
-  color: #c5d0df;
-  text-decoration: none;
-  font-size: 12px;
-  letter-spacing: 1.2px;
+  color: #c3cfdf;
   text-transform: uppercase;
-  transition: color .2s;
+  font-size: 10px;
+  letter-spacing: 1.5px;
 }
 
 .nav-links a:hover { color: var(--ice); }
 
 .hero {
-  min-height: 610px;
-  position: relative;
+  min-height: 760px;
   display: flex;
   align-items: center;
+  position: relative;
   overflow: hidden;
   background:
-    linear-gradient(90deg, rgba(5,7,12,.98) 0%, rgba(5,7,12,.82) 42%, rgba(5,7,12,.2) 100%),
-    url("./images/living-room.jpg") center/cover no-repeat;
+    linear-gradient(90deg, rgba(3,6,13,.97), rgba(3,6,13,.65), rgba(3,6,13,.22)),
+    url("images/living-room.jpg") center/cover no-repeat;
 }
 
-.hero::after {
+.hero:after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(0deg, var(--black), transparent 35%);
-  pointer-events: none;
 }
 
 .hero-content {
-  position: relative;
-  z-index: 2;
-  max-width: 1440px;
+  max-width: 1450px;
   width: 100%;
   margin: auto;
-  padding: 90px 8%;
+  padding: 100px 9%;
+  position: relative;
+  z-index: 1;
 }
 
 .eyebrow {
   color: var(--ice);
-  font-size: 11px;
-  letter-spacing: 4px;
   text-transform: uppercase;
-  margin-bottom: 22px;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
 }
 
 .hero h1 {
-  font-size: clamp(48px, 7vw, 88px);
-  line-height: .98;
-  letter-spacing: -3px;
+  font-size: clamp(62px, 9vw, 112px);
+  line-height: .94;
+  letter-spacing: -5px;
+  font-weight: 550;
   margin: 0;
-  max-width: 750px;
-  font-weight: 650;
 }
 
 .hero h1 span {
+  display: block;
   color: var(--ice);
-  font-weight: 300;
+  font-weight: 250;
 }
 
-.hero p {
-  max-width: 570px;
-  color: #c1ccda;
-  font-size: 16px;
-  line-height: 1.9;
-  margin: 27px 0 32px;
+.hero-description {
+  max-width: 620px;
+  color: #c3cedc;
+  line-height: 2;
+  font-size: 15px;
+  margin: 34px 0;
 }
 
-.primary-button {
-  display: inline-block;
-  background: var(--ice);
-  color: #07101d;
-  border: none;
-  padding: 15px 25px;
-  text-decoration: none;
+.hero-note {
+  color: var(--ice);
+  font-size: 10px;
+  letter-spacing: 2px;
   text-transform: uppercase;
+}
+
+.text-link {
+  display: inline-block;
+  margin-top: 15px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--ice);
+  color: var(--ice);
   font-size: 11px;
   letter-spacing: 2px;
-  font-weight: 750;
-  cursor: pointer;
-  transition: .25s;
-}
-
-.primary-button:hover {
-  background: white;
-  transform: translateY(-2px);
+  text-transform: uppercase;
 }
 
 section {
-  max-width: 1440px;
+  max-width: 1450px;
   margin: auto;
-  padding: 90px 6%;
+  padding: 105px 7%;
 }
 
-.section-heading {
-  margin-bottom: 38px;
+.section-intro {
+  max-width: 750px;
+  margin-bottom: 55px;
 }
 
-.section-heading .eyebrow { margin-bottom: 13px; }
-
-.section-heading h2 {
-  font-size: clamp(30px, 4vw, 46px);
-  font-weight: 500;
-  margin: 0 0 13px;
-  letter-spacing: -1px;
+.section-intro h2 {
+  font-size: clamp(35px, 5vw, 57px);
+  font-weight: 400;
+  letter-spacing: -2px;
+  line-height: 1.1;
+  margin: 0 0 22px;
 }
 
-.section-heading p {
+.section-intro p {
   color: var(--muted);
-  line-height: 1.8;
-  max-width: 680px;
   font-size: 14px;
+  line-height: 2;
 }
 
-.rooms-grid {
+.manifesto {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(110deg, #0a1425, #070b13);
+}
+
+.manifesto-inner {
+  max-width: 1450px;
+  margin: auto;
+  padding: 85px 7%;
+  display: grid;
+  grid-template-columns: .7fr 1.3fr;
+  gap: 60px;
+}
+
+.manifesto-label {
+  color: var(--ice);
+  letter-spacing: 3px;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.manifesto blockquote {
+  margin: 0;
+  color: #e3eaf3;
+  font-size: clamp(25px, 3vw, 39px);
+  font-weight: 300;
+  line-height: 1.55;
+  letter-spacing: -.7px;
+}
+
+.manifesto blockquote span { color: var(--ice); }
+
+.concept-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+  gap: 20px;
 }
 
-.room-card {
-  position: relative;
-  min-height: 310px;
-  overflow: hidden;
-  background: var(--navy);
+.concept {
+  padding: 27px;
   border: 1px solid var(--line);
-  cursor: pointer;
-  text-align: left;
-  padding: 0;
-  color: white;
+  background: linear-gradient(145deg, #101d32, #080d17);
+  min-height: 205px;
 }
 
-.room-card img {
-  position: absolute;
-  inset: 0;
+.concept-number {
+  color: var(--ice);
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.concept h3 {
+  font-weight: 450;
+  font-size: 20px;
+  margin: 24px 0 12px;
+}
+
+.concept p {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 12px;
+}
+
+.concept-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.idea-card {
+  border: 1px solid var(--line);
+  background: #091222;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+  color: white;
+  transition: border-color .25s, transform .25s;
+}
+
+.idea-card:hover,
+.idea-card.active {
+  border-color: var(--ice);
+  transform: translateY(-3px);
+}
+
+.idea-card img {
+  width: 100%;
+  height: 270px;
+  display: block;
+  object-fit: cover;
+  opacity: .8;
+  transition: opacity .3s;
+}
+
+.idea-card:hover img,
+.idea-card.active img { opacity: 1; }
+
+.idea-card-copy {
+  padding: 23px;
+}
+
+.idea-card-copy small {
+  color: var(--ice);
+  letter-spacing: 2px;
+  font-size: 9px;
+  text-transform: uppercase;
+}
+
+.idea-card-copy h3 {
+  font-size: 21px;
+  font-weight: 450;
+  margin: 12px 0;
+}
+
+.idea-card-copy p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.idea-detail {
+  margin-top: 35px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: linear-gradient(120deg, #101d32, #070b13);
+  border: 1px solid var(--line);
+  align-items: stretch;
+}
+
+.idea-detail img {
   width: 100%;
   height: 100%;
+  min-height: 380px;
   object-fit: cover;
-  transition: transform .6s, opacity .4s;
-  opacity: .76;
 }
 
-.room-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, rgba(3,7,14,.97), rgba(3,7,14,.05) 85%);
+.idea-detail-content {
+  padding: 45px;
 }
 
-.room-card:hover img {
-  transform: scale(1.06);
-  opacity: 1;
-}
-
-.room-card-content {
-  position: absolute;
-  z-index: 2;
-  bottom: 25px;
-  left: 25px;
-  right: 20px;
-}
-
-.room-number {
-  color: var(--ice);
-  font-size: 10px;
-  letter-spacing: 3px;
-  margin-bottom: 9px;
-}
-
-.room-card h3 {
-  font-size: 23px;
-  font-weight: 500;
-  margin: 0 0 8px;
-}
-
-.room-card p {
-  color: #c4cedb;
-  font-size: 12px;
-  margin: 0;
-  line-height: 1.6;
-}
-
-.room-card.active {
-  outline: 2px solid var(--ice);
-  outline-offset: -2px;
-}
-
-.room-detail {
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  gap: 45px;
-  align-items: center;
-  margin-top: 65px;
-  padding: 35px;
-  background: linear-gradient(135deg, #0c1729, #080d17);
-  border: 1px solid var(--line);
-}
-
-.room-detail-image {
-  width: 100%;
-  height: 390px;
-  object-fit: cover;
-  display: block;
-}
-
-.room-detail h3 {
+.idea-detail-content h3 {
   font-size: 34px;
-  font-weight: 500;
-  margin: 0 0 15px;
+  font-weight: 400;
+  margin: 0 0 20px;
 }
 
-.room-detail p {
-  color: #b6c2d1;
-  line-height: 1.9;
-  font-size: 14px;
+.idea-detail-content p {
+  color: #b8c5d5;
+  font-size: 13px;
+  line-height: 2;
 }
 
-.feature-list {
+.idea-detail-content ul {
   list-style: none;
   padding: 0;
-  margin-top: 22px;
+  margin-top: 25px;
 }
 
-.feature-list li {
-  border-bottom: 1px solid var(--line);
+.idea-detail-content li {
   padding: 12px 0;
-  color: #d4deeb;
-  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+  color: #d5e0ed;
+  font-size: 12px;
 }
 
-.feature-list li::before {
-  content: "—";
+.idea-detail-content li:before {
+  content: "— ";
   color: var(--ice);
-  margin-right: 12px;
 }
 
 .studio {
-  background: linear-gradient(135deg, #0b1628, #05070c);
+  background: linear-gradient(125deg, #0d1a2f, #05070c);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
 
 .studio-inner {
-  max-width: 1440px;
+  max-width: 1450px;
+  padding: 95px 7%;
   margin: auto;
-  padding: 85px 6%;
-}
-
-.studio-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 55px;
   align-items: center;
 }
 
-.studio-image {
+.studio-inner img {
   width: 100%;
-  height: 440px;
+  height: 470px;
   object-fit: cover;
-  border: 1px solid var(--line);
 }
 
-.studio h2 {
-  font-size: clamp(32px, 4vw, 48px);
-  font-weight: 500;
-  margin: 0 0 20px;
+.studio-inner h2 {
+  font-size: clamp(37px, 5vw, 55px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -2px;
 }
 
-.studio p {
-  color: #b7c4d5;
-  line-height: 1.9;
+.studio-inner p {
+  color: #b9c6d6;
   font-size: 14px;
+  line-height: 2;
 }
 
-.capabilities {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+.studio-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
   margin-top: 25px;
 }
 
-.capability {
-  background: rgba(185,216,245,.06);
+.studio-tags span {
+  padding: 11px 13px;
   border: 1px solid var(--line);
-  padding: 15px;
-  color: #dbe6f3;
-  font-size: 12px;
-  letter-spacing: .5px;
+  color: var(--ice);
+  font-size: 10px;
+  letter-spacing: 1px;
 }
 
-.systems {
+.process {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
+  gap: 20px;
 }
 
-.system-card {
-  padding: 25px;
-  background: #0a1322;
-  border: 1px solid var(--line);
+.process-step {
+  border-top: 1px solid var(--ice);
+  padding-top: 20px;
 }
 
-.system-card .symbol {
+.process-step small {
   color: var(--ice);
-  font-size: 24px;
-  margin-bottom: 18px;
+  letter-spacing: 3px;
+  font-size: 10px;
 }
 
-.system-card h3 {
-  font-size: 16px;
-  font-weight: 500;
+.process-step h3 {
+  font-weight: 450;
+  font-size: 19px;
 }
 
-.system-card p {
-  font-size: 12px;
-  line-height: 1.8;
+.process-step p {
   color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
 }
 
-.footer {
-  border-top: 1px solid var(--line);
-  padding: 35px 6%;
+.closing {
   text-align: center;
-  color: #8796a9;
-  font-size: 11px;
-  letter-spacing: 1.5px;
+  padding: 130px 7%;
+  border-top: 1px solid var(--line);
+  background: radial-gradient(ellipse at center, #132541 0%, #070b13 65%);
 }
 
-@media (max-width: 900px) {
-  .rooms-grid { grid-template-columns: repeat(2, 1fr); }
-  .systems { grid-template-columns: repeat(2, 1fr); }
-  .room-detail, .studio-grid { grid-template-columns: 1fr; }
-  .room-detail-image { height: 320px; }
+.closing h2 {
+  font-size: clamp(39px, 6vw, 68px);
+  font-weight: 300;
+  letter-spacing: -2px;
+  margin: 0 0 20px;
 }
 
-@media (max-width: 600px) {
-  .navbar { align-items: flex-start; flex-direction: column; }
-  .nav-links { gap: 14px; }
-  .hero { min-height: 550px; }
-  .hero-content { padding: 70px 7%; }
-  .rooms-grid, .systems { grid-template-columns: 1fr; }
-  .room-card { min-height: 280px; }
-  section { padding: 65px 6%; }
-  .room-detail { padding: 20px; }
-  .capabilities { grid-template-columns: 1fr; }
+.closing h2 span { color: var(--ice); }
+
+.closing p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+  max-width: 570px;
+  margin: auto;
+}
+
+footer {
+  text-align: center;
+  border-top: 1px solid var(--line);
+  padding: 35px;
+  color: #8797aa;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+@media(max-width: 850px) {
+  .manifesto-inner,
+  .studio-inner,
+  .idea-detail { grid-template-columns: 1fr; }
+
+  .concept-grid,
+  .process { grid-template-columns: repeat(2, 1fr); }
+
+  .idea-detail img { min-height: 300px; }
+}
+
+@media(max-width: 600px) {
+  .nav { align-items: flex-start; flex-direction: column; }
+  .nav-links { gap: 13px; }
+  .concept-list,
+  .concept-grid,
+  .process { grid-template-columns: 1fr; }
+  .idea-card img { height: 220px; }
+  section { padding: 70px 6%; }
+  .idea-detail-content { padding: 25px; }
+  .hero { min-height: 650px; }
 }
 </style>
 </head>
@@ -426,293 +494,470 @@ section {
 <body>
 
 <header>
-  <div class="navbar">
-    <div class="logo">
+  <div class="nav">
+    <div class="brand">
       NEXUS
-      <small>INTELLIGENT LIVING</small>
+      <span>A PERSONAL DESIGN EXPLORATION</span>
     </div>
 
     <nav class="nav-links">
-      <a href="#vision">Vision</a>
-      <a href="#residence">Residence</a>
-      <a href="#studio">Work Studio</a>
-      <a href="#systems">Technology</a>
+      <a href="#philosophy">Philosophy</a>
+      <a href="#thinking">Ideas</a>
+      <a href="#studio">Research</a>
+      <a href="#process">Process</a>
     </nav>
   </div>
 </header>
 
 <main>
 
-<div class="hero" id="vision">
+<div class="hero">
   <div class="hero-content">
-    <div class="eyebrow">A new standard of intelligent living</div>
+    <div class="eyebrow">An exploration of intelligent living</div>
 
     <h1>
-      NEXUS<br>
-      <span>The Intelligent</span><br>
-      Residence
+      NEXUS
+      <span>A mind in</span>
+      motion.
     </h1>
 
-    <p>
-      A private world where architectural luxury meets advanced technology.
-      Designed for high-performance work, scientific discovery,
-      entertainment, and exceptional modern living.
+    <p class="hero-description">
+      What happens when productivity, scientific thinking,
+      architectural imagination, and intelligent technology
+      are considered as parts of the same system?
+
+      NEXUS is my evolving exploration of that question:
+      a collection of ideas about the environments,
+      tools, and systems that could make everyday life
+      more intentional, connected, and intelligent.
     </p>
 
-    <a class="primary-button" href="#residence">Explore the Residence</a>
+    <div class="hero-note">Ideas becoming environments · Systems becoming experiences</div>
+
+    <a class="text-link" href="#thinking">Explore the ideas →</a>
   </div>
 </div>
 
-<section id="residence">
-  <div class="section-heading">
-    <div class="eyebrow">The Residence</div>
-    <h2>Spaces designed with purpose.</h2>
+
+<section id="philosophy">
+  <div class="section-intro">
+    <div class="eyebrow">01 / The Philosophy</div>
+    <h2>Design is not just about space. It is about how we think.</h2>
     <p>
-      Explore the principal spaces of NEXUS. Each room combines
-      contemporary architecture, intelligent systems, and a distinctive
-      cinematic atmosphere.
+      I am interested in the relationship between environment
+      and performance: how technology can remove friction,
+      how thoughtful design can support concentration,
+      and how different spaces can serve different modes
+      of thinking and living.
     </p>
   </div>
 
-  <div class="rooms-grid" id="roomsGrid"></div>
+  <div class="manifesto-inner" style="padding:0; grid-template-columns:.7fr 1.3fr;">
+    <div class="manifesto-label">A working philosophy</div>
+    <blockquote>
+      An environment should do more than look impressive.
+      It should <span>anticipate needs, simplify decisions,
+      support ideas,</span> and create room for meaningful work.
+    </blockquote>
+  </div>
+</section>
 
-  <div class="room-detail" id="roomDetail">
-    <img class="room-detail-image"
-         id="detailImage"
-         src="./images/living-room.jpg"
-         alt="NEXUS living room">
 
-    <div>
-      <div class="eyebrow" id="detailNumber">SPACE 01</div>
-      <h3 id="detailTitle">Executive Living Room</h3>
-      <p id="detailDescription"></p>
-      <ul class="feature-list" id="detailFeatures"></ul>
+<div class="manifesto">
+  <div class="manifesto-inner">
+    <div class="manifesto-label">The central idea</div>
+    <blockquote>
+      The most interesting spaces are not necessarily
+      the largest or most elaborate. They are the ones
+      where <span>every element has a reason to exist.</span>
+    </blockquote>
+  </div>
+</div>
+
+
+<section>
+  <div class="section-intro">
+    <div class="eyebrow">02 / The Systems</div>
+    <h2>Different environments. Different states of mind.</h2>
+    <p>
+      I think about a productive life as a collection of
+      interconnected systems. Each environment has a role:
+      to create, investigate, focus, recover, connect,
+      or simply enjoy the moment.
+    </p>
+  </div>
+
+  <div class="concept-grid">
+    <div class="concept">
+      <div class="concept-number">01 / THINK</div>
+      <h3>Intellectual clarity</h3>
+      <p>Spaces that support reading, reasoning, reflection, and complex problem-solving.</p>
+    </div>
+
+    <div class="concept">
+      <div class="concept-number">02 / CREATE</div>
+      <h3>Scientific exploration</h3>
+      <p>Tools and environments for imaging, research, computational analysis, and new ideas.</p>
+    </div>
+
+    <div class="concept">
+      <div class="concept-number">03 / CONNECT</div>
+      <h3>Intelligent systems</h3>
+      <p>Technology that links devices, information, environments, and everyday workflows.</p>
+    </div>
+
+    <div class="concept">
+      <div class="concept-number">04 / FOCUS</div>
+      <h3>Intentional productivity</h3>
+      <p>Thoughtful organization and reduced friction between intention and execution.</p>
+    </div>
+
+    <div class="concept">
+      <div class="concept-number">05 / RECOVER</div>
+      <h3>Sustainable performance</h3>
+      <p>Environments that recognize restoration, wellness, and balance as part of productivity.</p>
+    </div>
+
+    <div class="concept">
+      <div class="concept-number">06 / EXPERIENCE</div>
+      <h3>Personal expression</h3>
+      <p>Spaces that make room for aesthetics, entertainment, creativity, and enjoyment.</p>
     </div>
   </div>
 </section>
+
+
+<section id="thinking">
+  <div class="section-intro">
+    <div class="eyebrow">03 / The Idea Archive</div>
+    <h2>Ideas I am exploring.</h2>
+    <p>
+      These are not property listings or finished architectural
+      projects. They are visual interpretations of concepts
+      I am developing, questioning, and connecting.
+      Select any concept to explore the thinking behind it.
+    </p>
+  </div>
+
+  <div class="concept-list" id="ideaCards"></div>
+
+  <div class="idea-detail">
+    <img id="ideaImage" src="images/living-room.jpg" alt="Selected NEXUS concept">
+    <div class="idea-detail-content">
+      <div class="eyebrow" id="ideaNumber">CONCEPT 01</div>
+      <h3 id="ideaTitle">The Living Environment</h3>
+      <p id="ideaDescription"></p>
+      <ul id="ideaFeatures"></ul>
+    </div>
+  </div>
+</section>
+
 
 <div class="studio" id="studio">
   <div class="studio-inner">
-    <div class="studio-grid">
-      <div>
-        <div class="eyebrow">The Professional Environment</div>
-        <h2>Imaging & Research Studio</h2>
-        <p>
-          A dedicated scientific command environment for diagnostic
-          imaging, molecular imaging, biomedical engineering, and
-          computational research.
-        </p>
-        <p>
-          The central workstation is a custom single-person,
-          standing-height configuration with a multi-display imaging
-          array, integrated computing, and carefully controlled
-          diagnostic lighting.
-        </p>
 
-        <div class="capabilities">
-          <div class="capability">PET / CT / SPECT</div>
-          <div class="capability">MRI & Image Fusion</div>
-          <div class="capability">Theranostics</div>
-          <div class="capability">AI & Machine Learning</div>
-          <div class="capability">Python / MATLAB / R</div>
-          <div class="capability">Research Analytics</div>
-        </div>
+    <div>
+      <div class="eyebrow">04 / Research & Technology</div>
+      <h2>The intersection of science, technology, and design.</h2>
+
+      <p>
+        One of the most important ideas within NEXUS is a
+        dedicated environment for scientific and computational
+        work. I imagine a space where diagnostic imaging,
+        nuclear medicine, biomedical engineering, and
+        machine learning coexist within one thoughtfully
+        integrated workflow.
+      </p>
+
+      <p>
+        The concept centers on a single-person,
+        standing-height workstation with multiple diagnostic
+        displays, research computing, and carefully managed
+        lighting. The technology should be powerful, but
+        the experience should remain organized and intuitive.
+      </p>
+
+      <div class="studio-tags">
+        <span>PET / CT / MRI</span>
+        <span>THERANOSTICS</span>
+        <span>PYTHON</span>
+        <span>MATLAB</span>
+        <span>R</span>
+        <span>MACHINE LEARNING</span>
       </div>
-
-      <img class="studio-image"
-           src="./images/engineering-studio.webp"
-           alt="NEXUS engineering and Imaging workstation">
     </div>
+
+    <img src="images/radiology-studio.jpg"
+         alt="Radiology and research studio concept">
   </div>
 </div>
 
-<section id="systems">
-  <div class="section-heading">
-    <div class="eyebrow">Intelligent Infrastructure</div>
-    <h2>The residence, intelligently connected.</h2>
+
+<section id="process">
+  <div class="section-intro">
+    <div class="eyebrow">05 / The Development Process</div>
+    <h2>A concept is never really finished.</h2>
     <p>
-      A unified technology layer coordinates the environment,
-      entertainment, security, and productivity systems.
+      NEXUS is intended to evolve through observation,
+      experimentation, design decisions, and continuous
+      refinement.
     </p>
   </div>
 
-  <div class="systems">
-    <div class="system-card">
-      <div class="symbol">01</div>
-      <h3>Environmental Control</h3>
-      <p>Intelligent lighting, climate, automated shades, and room-specific scenes.</p>
+  <div class="process">
+
+    <div class="process-step">
+      <small>STAGE 01</small>
+      <h3>Observe</h3>
+      <p>Identify everyday friction, unmet needs, and opportunities for improvement.</p>
     </div>
 
-    <div class="system-card">
-      <div class="symbol">02</div>
-      <h3>Security & Monitoring</h3>
-      <p>Integrated access control, cameras, sensors, and security monitoring.</p>
+    <div class="process-step">
+      <small>STAGE 02</small>
+      <h3>Imagine</h3>
+      <p>Translate observations into concepts, systems, and possible environments.</p>
     </div>
 
-    <div class="system-card">
-      <div class="symbol">03</div>
-      <h3>Work & Connectivity</h3>
-      <p>High-performance computing, network infrastructure, and research systems.</p>
+    <div class="process-step">
+      <small>STAGE 03</small>
+      <h3>Prototype</h3>
+      <p>Explore layouts, technologies, workflows, and visual representations.</p>
     </div>
 
-    <div class="system-card">
-      <div class="symbol">04</div>
-      <h3>Entertainment</h3>
-      <p>Immersive audiovisual systems, media automation, and private cinema experiences.</p>
+    <div class="process-step">
+      <small>STAGE 04</small>
+      <h3>Refine</h3>
+      <p>Evaluate what works, question assumptions, and improve the original idea.</p>
     </div>
+
   </div>
 </section>
 
+
+<div class="closing">
+  <div class="eyebrow">NEXUS / An ongoing exploration</div>
+  <h2>Think beyond <span>the obvious.</span></h2>
+  <p>
+    A personal collection of ideas at the intersection
+    of intelligent design, science, technology,
+    productivity, and the experience of living.
+  </p>
+</div>
+
 </main>
 
-<footer class="footer">
-  NEXUS · THE INTELLIGENT HOME & REMOTE WORK STUDIO
+<footer>
+  NEXUS · A PERSONAL DESIGN EXPLORATION
 </footer>
 
+
 <script>
-const rooms = [
+
+const ideas = [
   {
     number: "01",
-    title: "Executive Living Room",
-    subtitle: "The architectural centerpiece",
-    image: "./images/living-room.jpg",
-    description:
-      "A dramatic contemporary living space defined by expansive glazing, sculptural furniture, dark stone, and architectural lighting. A sophisticated environment for entertaining and relaxation.",
+    title: "The Living Environment",
+    subtitle: "Where atmosphere meets function",
+    image: "images/living-room.jpg",
+    description: "An exploration of how architectural atmosphere, lighting, technology, and spatial organization can make everyday living more intentional. The objective is not simply visual luxury, but an environment that feels considered and works intelligently.",
     features: [
-      "Floor-to-ceiling windows and city views",
-      "Sculptural contemporary furniture",
-      "Integrated entertainment wall",
-      "Automated curtains and lighting",
-      "Premium acoustic and audiovisual systems"
+      "Architecture as an extension of personal expression",
+      "Lighting and atmosphere as adjustable systems",
+      "Technology integrated without visual clutter",
+      "A balance of entertaining, relaxation, and daily life"
     ]
   },
   {
     number: "02",
-    title: "Remote Work Office",
-    subtitle: "A private executive workspace",
-    image: "./images/remote-office.png",
-    description:
-      "A refined remote-work environment with premium finishes, integrated technology, and a focused atmosphere for professional meetings and daily productivity.",
+    title: "The Culinary Environment",
+    subtitle: "Designing for everyday efficiency",
+    image: "images/kitchen.jpg",
+    description: "The kitchen as a carefully organized system where visual design, workflow, storage, and connected appliances work together.",
     features: [
-      "High-performance workstation",
-      "Professional video-conferencing system",
-      "Integrated displays and connectivity",
-      "Architectural task lighting",
-      "Concealed storage and cable management"
+      "Intelligent storage and organization",
+      "Integrated appliances and controls",
+      "Material selection and architectural lighting",
+      "Efficient movement between tasks"
     ]
   },
   {
     number: "03",
-    title: "Engineering Studio",
-    subtitle: "Imaging and biomedical engineering",
-    image: "./images/engineering-studio.webp",
-    description:
-      "A purpose-built scientific workstation for nuclear medicine, diagnostic imaging, image reconstruction, engineering, and computational research. The workstation is standing-height and designed for one person, with no chairs or stools.",
+    title: "The Scientific Workspace",
+    subtitle: "Research, imaging, and computation",
+    image: "images/radiology-studio.jpg",
+    description: "A specialized environment for diagnostic imaging, nuclear medicine, biomedical engineering, and computational research. This concept emphasizes a standing-height workstation designed for one person, without chairs or stools.",
     features: [
-      "Multi-display diagnostic imaging array",
-      "PET/CT, SPECT/CT and MRI workflows",
-      "Biomedical engineering and reconstruction",
-      "Python, MATLAB, R and machine learning",
-      "Integrated camera, microphone and controls"
+      "PET, CT, SPECT, and MRI visualization",
+      "Multi-display diagnostic workflows",
+      "Machine learning and scientific computing",
+      "Purposeful lighting and ergonomic organization"
     ]
   },
   {
     number: "04",
-    title: "Research Command Center",
-    subtitle: "A digital library and research environment",
-    image: "./images/research-center.png",
-    description:
-      "A sophisticated research environment combining a digital library, scientific references, research displays, and dedicated space for analysis and scholarly work.",
+    title: "The Knowledge Environment",
+    subtitle: "A digital library for continuous learning",
+    image: "images/digital-library.jpg",
+    description: "A hybrid intellectual environment combining physical references, digital literature, research displays, and information organization.",
     features: [
-      "Digital research library",
-      "Scientific literature and reference displays",
-      "Research analytics environment",
-      "Integrated data and computing systems",
-      "Architectural shelving and concealed storage"
+      "Digital and physical knowledge collections",
+      "Scientific literature and reference systems",
+      "Research organization and discovery",
+      "A space for reading and independent thought"
     ]
   },
   {
     number: "05",
-    title: "Glamour Suite",
-    subtitle: "A private luxury bedroom",
-    image: "./images/glamour-suite.jpg",
-    description:
-      "A private bedroom suite with dramatic architectural detailing, rich dark finishes, expansive glazing, and discreetly integrated smart-home controls.",
+    title: "The Private Retreat",
+    subtitle: "The role of restoration",
+    image: "images/bedroom-suite.jpg",
+    description: "An exploration of how a private environment can support rest, quiet, comfort, and separation from the demands of work.",
     features: [
-      "Statement upholstered headboard",
-      "Premium bedding and finishes",
-      "Automated blackout curtains",
-      "Integrated lighting and climate controls",
-      "Concealed storage and entertainment"
+      "Lighting and environmental control",
+      "Material and texture selection",
+      "Quiet and uncluttered surroundings",
+      "Technology that remains unobtrusive"
     ]
   },
   {
     number: "06",
-    title: "Private Lounge",
-    subtitle: "An immersive entertainment retreat",
-    image: "./images/private-lounge.jpg",
-    description:
-      "A cinematic private lounge designed around immersive entertainment, premium acoustics, sophisticated materials, and controlled ambient lighting.",
+    title: "The Media Environment",
+    subtitle: "Immersive experiences",
+    image: "images/media-lounge.jpg",
+    description: "A dedicated environment for film, sound, visual experiences, and entertainment technology.",
     features: [
-      "Large-format cinematic display",
-      "Immersive surround sound",
-      "Acoustic architectural finishes",
-      "Integrated media controls",
-      "Dramatic evening lighting"
+      "Audiovisual integration",
+      "Acoustic design",
+      "Immersive display technology",
+      "Adjustable entertainment scenes"
+    ]
+  },
+  {
+    number: "07",
+    title: "The Personal Care Environment",
+    subtitle: "Intelligent everyday rituals",
+    image: "images/luxury-bathroom.jpg",
+    description: "An exploration of how thoughtful design and environmental controls can improve everyday personal-care experiences.",
+    features: [
+      "Material and lighting design",
+      "Integrated environmental controls",
+      "Organization and storage",
+      "A considered daily experience"
+    ]
+  },
+  {
+    number: "08",
+    title: "The Organization System",
+    subtitle: "Reducing friction through design",
+    image: "images/walk-in-closet.jpg",
+    description: "A study in organization, visibility, storage, and how good systems can make everyday decisions simpler.",
+    features: [
+      "Structured storage",
+      "Clear visual organization",
+      "Lighting for practical use",
+      "Efficient access to everyday items"
+    ]
+  },
+  {
+    number: "09",
+    title: "The Wellness Environment",
+    subtitle: "Recovery as part of performance",
+    image: "images/wellness-room.jpg",
+    description: "An exploration of how restoration, recovery, and personal wellness can be incorporated into an intelligently designed daily environment.",
+    features: [
+      "Dedicated recovery space",
+      "Environmental and audio controls",
+      "Thoughtful equipment organization",
+      "A balance between activity and restoration"
+    ]
+  },
+  {
+    number: "10",
+    title: "The Intelligent Infrastructure",
+    subtitle: "A connected system",
+    image: "images/smart-home-control.jpg",
+    description: "The underlying technology that connects the entire concept: automation, sensors, networking, environmental controls, and security.",
+    features: [
+      "Centralized automation",
+      "Lighting and climate integration",
+      "Network and equipment infrastructure",
+      "Monitoring and intelligent controls"
+    ]
+  },
+  {
+    number: "11",
+    title: "The Social Environment",
+    subtitle: "Space for connection and expression",
+    image: "images/private-bar.jpg",
+    description: "A study in creating an intimate setting for conversation, entertaining, and personal expression through lighting, materials, and design.",
+    features: [
+      "Atmosphere and architectural detail",
+      "Integrated storage and equipment",
+      "Lighting as a design element",
+      "A setting for conversation and connection"
     ]
   }
 ];
 
-const grid = document.getElementById("roomsGrid");
+const cards = document.getElementById("ideaCards");
 
-function showRoom(index) {
-  const room = rooms[index];
+function displayIdea(index) {
+  const idea = ideas[index];
 
-  document.getElementById("detailImage").src = room.image;
-  document.getElementById("detailImage").alt = room.title;
-  document.getElementById("detailNumber").textContent = "SPACE " + room.number;
-  document.getElementById("detailTitle").textContent = room.title;
-  document.getElementById("detailDescription").textContent = room.description;
+  document.getElementById("ideaImage").src = idea.image;
+  document.getElementById("ideaImage").alt = idea.title;
+  document.getElementById("ideaNumber").textContent =
+    "CONCEPT " + idea.number;
+  document.getElementById("ideaTitle").textContent = idea.title;
+  document.getElementById("ideaDescription").textContent =
+    idea.description;
 
-  const featureList = document.getElementById("detailFeatures");
-  featureList.innerHTML = "";
+  const list = document.getElementById("ideaFeatures");
+  list.replaceChildren();
 
-  room.features.forEach(feature => {
-    const item = document.createElement("li");
-    item.textContent = feature;
-    featureList.appendChild(item);
+  idea.features.forEach(feature => {
+    const li = document.createElement("li");
+    li.textContent = feature;
+    list.appendChild(li);
   });
 
-  document.querySelectorAll(".room-card").forEach((card, i) => {
+  document.querySelectorAll(".idea-card").forEach((card, i) => {
     card.classList.toggle("active", i === index);
-  });
-
-  document.getElementById("roomDetail").scrollIntoView({
-    behavior: "smooth",
-    block: "nearest"
   });
 }
 
-rooms.forEach((room, index) => {
+ideas.forEach((idea, index) => {
   const card = document.createElement("button");
-  card.className = "room-card" + (index === 0 ? " active" : "");
   card.type = "button";
-  card.setAttribute("aria-label", "Explore " + room.title);
+  card.className = "idea-card";
 
-  card.innerHTML = `
-    <img src="${room.image}" alt="${room.title}" loading="lazy">
-    <div class="room-card-content">
-      <div class="room-number">SPACE ${room.number}</div>
-      <h3>${room.title}</h3>
-      <p>${room.subtitle}</p>
-    </div>
-  `;
+  const img = document.createElement("img");
+  img.src = idea.image;
+  img.alt = idea.title;
+  img.loading = "lazy";
 
-  card.addEventListener("click", () => showRoom(index));
-  grid.appendChild(card);
+  const copy = document.createElement("div");
+  copy.className = "idea-card-copy";
+
+  const label = document.createElement("small");
+  label.textContent = "IDEA " + idea.number;
+
+  const title = document.createElement("h3");
+  title.textContent = idea.title;
+
+  const description = document.createElement("p");
+  description.textContent = idea.subtitle;
+
+  copy.append(label, title, description);
+  card.append(img, copy);
+
+  card.addEventListener("click", () => displayIdea(index));
+
+  cards.appendChild(card);
 });
 
-showRoom(0);
+displayIdea(0);
+
 </script>
 
 </body>
