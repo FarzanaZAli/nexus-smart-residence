@@ -1,10 +1,647 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>
-*{box-sizing:border-box}body{margin:0;background:#09121e;color:#e0eff5;font:15px system-ui}header,footer{padding:18px 24px}small{color:#55d9d2;letter-spacing:2px}h1{margin:5px 0;font-size:26px}main{height:55vh;min-height:340px;perspective:900px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse,#223d51,#09121e)}#scene{position:relative;width:400px;height:320px;transform-style:preserve-3d;transform:rotateX(56deg) rotateZ(-35deg) scale(var(--scale,1));transition:transform .65s} .obj{position:absolute;transform-style:preserve-3d}.face{position:absolute;backface-visibility:hidden;border:1px solid #53687b}.top{background:var(--top)}.front{background:var(--front)}.side{background:var(--side)}#scene .floor{background:repeating-linear-gradient(90deg,#51434a 0 39px,#40353d 40px);border:2px solid #6e8795;position:absolute;inset:0;transform:translateZ(-2px)}.tag{position:absolute;transform:translateZ(75px) rotateZ(35deg) rotateX(-56deg);white-space:nowrap;background:#0a202c;color:#73f5e7;padding:4px 8px;border:1px solid #4da9af;border-radius:12px;font-size:12px}button{background:#14283a;color:#dcecf5;border:1px solid #38566b;border-radius:20px;padding:10px 14px;cursor:pointer}button:hover,button.active{background:#146b70;color:white}nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px 20px}#scene .screen{background:radial-gradient(ellipse,#fff 4%,#e9a33d 10%,#962b56 23%,#0b172a 42%,#111a29 55%);border:2px solid #51e6ed}#info{padding:14px 22px;border-top:1px solid #284255;color:#a9c3d1} .night main{filter:brightness(.65) saturate(1.3)}@media(max-width:500px){#scene{--scale:.72}}
-</style></head><body><header><small>FZA / DIGITAL RESIDENCE</small><h1>NEXUS · The Radiologist’s Residence</h1></header><main><div id="scene"><div class="floor"></div></div></main><nav><button onclick="rotate(-30)">↶ Rotate</button><button onclick="rotate(30)">↷ Rotate</button><button onclick="zoom(.15)">＋</button><button onclick="zoom(-.15)">−</button><button onclick="preset('Reading')">Reading mode</button><button onclick="preset('Evening')">Evening mode</button><button onclick="preset('Glamour')">Glamour mode</button><button onclick="preset('Night')">Night mode</button><button onclick="reset()">Reset</button></nav><nav id="rooms"></nav><div id="info">Select a zone or rotate the apartment to explore.</div><script>
-const s=document.querySelector('#scene');let angle=-35,scale=1;function block(x,y,w,d,h,top,front='#344656',side='#233344',zone=''){let o=document.createElement('div');o.className='obj';Object.assign(o.style,{left:x+'px',top:y+'px',width:w+'px',height:d+'px','--top':top,'--front':front,'--side':side});function face(c,W,H,transform){let f=document.createElement('div');f.className='face '+c;Object.assign(f.style,{width:W+'px',height:H+'px',transformOrigin:'0 0',transform});o.append(f)}face('top',w,d,`translateZ(${h}px)`);face('front',w,h,`translateY(${d}px) translateZ(${h}px) rotateX(-90deg)`);face('side',d,h,`translateX(${w}px) translateZ(${h}px) rotateZ(90deg) rotateX(-90deg)`);s.append(o);if(zone){o.style.cursor='pointer';o.onclick=()=>show(zone)}return o}
-block(0,0,400,5,65,'#526879');block(0,0,5,320,55,'#526879');block(12,7,190,4,55,'#26798c','#26798c');block(210,0,5,125,45,'#617381');block(215,130,185,5,42,'#617381');block(0,215,115,5,35,'#617381');block(220,135,5,80,35,'#617381');
-block(22,38,105,33,22,'#778c9a');block(22,38,105,8,34,'#947b72');block(46,93,62,32,12,'#a18b81');block(140,18,62,32,30,'#223f51','#24677b','#142a3b','Workstation');for(let i=0;i<3;i++){let m=block(141+i*20,20,18,3,48,'#4cd3d8','#10283a');let sc=document.createElement('div');sc.className='screen';Object.assign(sc.style,{position:'absolute',width:'17px',height:'19px',transform:'translateY(4px) translateZ(47px) rotateX(-90deg)',transformOrigin:'0 0'});m.append(sc)}
-block(250,24,105,75,18,'#a18c85');block(255,29,45,18,23,'#e7ddd3');block(305,29,45,18,23,'#e7ddd3');block(242,145,48,36,10,'#658a92');block(12,232,92,23,27,'#687e8c');block(12,258,23,48,27,'#687e8c');block(245,245,85,35,18,'#526e7f');
-block(238,240,78,20,25,'#c5a77a','#775c51','#503e43','Glamour suite');block(243,241,68,3,50,'#e7ddd3','#b99973','#775c51');
-const zones={'Living room':[65,140,'Sculptural lounge, champagne accents and panoramic city views.'],'Workstation':[155,65,'Three imaging displays, integrated cabinetry and focused reading lighting.'],'Bedroom':[270,100,'Hotel-inspired suite with automated curtains.'],'Glamour suite':[265,270,'Illuminated vanity, champagne mirror and curated wardrobe.'],'Kitchen':[35,270,'Dark cabinetry, stone surfaces and warm accent lighting.']};for(const [name,[x,y]] of Object.entries(zones)){let t=document.createElement('button');t.className='tag';t.textContent=name;t.style.left=x+'px';t.style.top=y+'px';t.onclick=()=>show(name);s.append(t);let b=document.createElement('button');b.textContent=name;b.onclick=()=>show(name);document.querySelector('#rooms').append(b)}function show(n){document.querySelector('#info').textContent=n+' · '+zones[n][2]}function draw(){s.style.transform=`rotateX(56deg) rotateZ(${angle}deg) scale(${scale*(innerWidth<500?.72:1)})`}function rotate(a){angle+=a;draw()}function zoom(a){scale=Math.max(.55,Math.min(1.6,scale+a));draw()}function preset(p){document.body.classList.toggle('night',p==='Night');document.querySelector('#info').textContent=p+' mode · '+({Reading:'Focused workstation lighting.',Evening:'Warm ambient lighting.',Glamour:'Champagne vanity lighting.',Night:'Dimmed environment.'}[p]);document.querySelector('main').style.background=p==='Glamour'?'radial-gradient(ellipse,#78584e,#201622)':p==='Evening'?'radial-gradient(ellipse,#534038,#09121e)':'radial-gradient(ellipse,#223d51,#09121e)'}function reset(){angle=-35;scale=1;draw();document.body.classList.remove('night');document.querySelector('main').style.background='';document.querySelector('#info').textContent='Select a zone or rotate the apartment to explore.'}draw();window.onresize=draw;
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>NEXUS | The Attending Residence</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0B1220;
+  color: #E7DDD3;
+  font-family: system-ui, sans-serif;
+}
+
+header {
+  padding: 24px;
+  border-bottom: 1px solid #294154;
+}
+
+.eyebrow {
+  color: #C5A77A;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+h1 {
+  font-size: clamp(26px, 5vw, 48px);
+  margin: 8px 0;
+  font-weight: 400;
+}
+
+.subtitle {
+  color: #A8BDCA;
+  line-height: 1.6;
+}
+
+main {
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  perspective: 1000px;
+  background: radial-gradient(
+    ellipse, #17334B, #0B1220
+  );
+}
+
+#scene {
+  position: relative;
+  width: 400px;
+  height: 320px;
+  transform-style: preserve-3d;
+  transition: transform .5s ease;
+}
+
+.floor {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg, #51434A 0 39px, #40353D 40px
+  );
+  border: 2px solid #C5A77A;
+  transform: translateZ(-2px);
+}
+
+.obj {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+.face {
+  position: absolute;
+  border: 1px solid #75675D;
+  backface-visibility: hidden;
+}
+
+.top { background: var(--top); }
+.front { background: var(--front); }
+.side { background: var(--side); }
+
+button {
+  font: inherit;
+  background: #17334B;
+  color: #E7DDD3;
+  border: 1px solid #526A7C;
+  border-radius: 20px;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+
+button:hover,
+button.active {
+  background: #147D83;
+  color: white;
+}
+
+button:focus-visible {
+  outline: 2px solid #C5A77A;
+}
+
+.tag {
+  position: absolute;
+  transform: translateZ(80px)
+    rotateZ(35deg) rotateX(-56deg);
+  white-space: nowrap;
+  background: #0B1220;
+  border: 1px solid #C5A77A;
+  font-size: 11px;
+  padding: 5px 8px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 20px;
+}
+
+.section {
+  padding: 20px 24px;
+  border-top: 1px solid #294154;
+}
+
+h2 {
+  font-weight: 400;
+  color: #C5A77A;
+  font-size: 22px;
+  margin: 0 0 12px;
+}
+
+#info {
+  line-height: 1.6;
+  color: #A8BDCA;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(145px, 1fr)
+  );
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.metric {
+  background: #132438;
+  border: 1px solid #294154;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.metric small {
+  display: block;
+  color: #A8BDCA;
+}
+
+.metric strong {
+  display: block;
+  color: #55D9D2;
+  margin-top: 6px;
+  font-size: 19px;
+}
+
+#scan {
+  width: 100%;
+  max-width: 420px;
+  display: block;
+  margin: 12px auto;
+  border: 1px solid #294154;
+  border-radius: 12px;
+  background: #080D16;
+}
+
+.note {
+  font-size: 12px;
+  color: #A8BDCA;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="eyebrow">
+    FZA · DIGITAL RESIDENCE
+  </div>
+  <h1>NEXUS</h1>
+  <div class="subtitle">
+    The Attending Residence<br>
+    Nuclear Medicine · Physician-Scientist
+    · Biomedical Engineering
+  </div>
+</header>
+
+<main id="environment">
+  <div id="scene">
+    <div class="floor"></div>
+  </div>
+</main>
+
+<nav>
+  <button onclick="rotate(-30)">↶ Rotate</button>
+  <button onclick="rotate(30)">↷ Rotate</button>
+  <button onclick="zoom(.15)">＋ Zoom</button>
+  <button onclick="zoom(-.15)">− Zoom</button>
+  <button onclick="preset('Reading')">Reading</button>
+  <button onclick="preset('Evening')">Evening</button>
+  <button onclick="preset('Glamour')">Glamour</button>
+  <button onclick="preset('Night')">Night</button>
+  <button onclick="resetView()">Reset</button>
+</nav>
+
+<section class="section">
+  <h2>Residence Explorer</h2>
+  <nav id="rooms" style="padding:0"></nav>
+  <p id="info">
+    Select a room to explore the residence.
+  </p>
+</section>
+
+<section class="section">
+  <div class="eyebrow">NEXUS · SCIENTIFIC OS</div>
+  <h2>Molecular Intelligence Dashboard</h2>
+
+  <nav style="padding:8px 0">
+    <button onclick="science('PET/CT')">PET/CT</button>
+    <button onclick="science('SPECT/CT')">SPECT/CT</button>
+    <button onclick="science('Theranostics')">
+      Theranostics
+    </button>
+    <button onclick="science('Engineering')">
+      Engineering
+    </button>
+    <button onclick="science('AI Research')">
+      AI Research
+    </button>
+  </nav>
+
+  <canvas id="scan" width="420" height="260"></canvas>
+
+  <div class="dashboard" id="metrics"></div>
+
+  <p id="scienceInfo"></p>
+
+  <div class="note">
+    Synthetic educational visualization.
+    No patient data or clinical system connection.
+  </div>
+</section>
+
+<script>
+const scene = document.querySelector('#scene');
+const environment =
+  document.querySelector('#environment');
+
+let angle = -35;
+let scale = 1;
+
+function block(x,y,w,d,h,top,
+  front='#775C51',side='#503E43') {
+
+  const obj = document.createElement('div');
+  obj.className = 'obj';
+
+  Object.assign(obj.style,{
+    left:x+'px',
+    top:y+'px',
+    width:w+'px',
+    height:d+'px'
+  });
+
+  obj.style.setProperty('--top',top);
+  obj.style.setProperty('--front',front);
+  obj.style.setProperty('--side',side);
+
+  function face(cls,width,height,transform){
+    const el = document.createElement('div');
+    el.className = 'face '+cls;
+
+    Object.assign(el.style,{
+      width:width+'px',
+      height:height+'px',
+      transformOrigin:'0 0',
+      transform
+    });
+
+    obj.append(el);
+  }
+
+  face('top',w,d,`translateZ(${h}px)`);
+
+  face('front',w,h,
+    `translateY(${d}px)
+     translateZ(${h}px)
+     rotateX(-90deg)`);
+
+  face('side',d,h,
+    `translateX(${w}px)
+     translateZ(${h}px)
+     rotateZ(90deg)
+     rotateX(-90deg)`);
+
+  scene.append(obj);
+}
+
+// Architectural shell
+block(0,0,400,5,65,'#526879');
+block(0,0,5,320,55,'#526879');
+
+// Panoramic windows
+block(12,7,190,4,55,
+  '#147D83','#26798C','#17334B');
+
+// Interior partitions
+block(210,0,5,125,45,'#617381');
+block(215,130,185,5,42,'#617381');
+block(0,215,115,5,35,'#617381');
+block(220,135,5,80,35,'#617381');
+
+// Luxury living room
+block(22,38,105,33,22,'#E7DDD3');
+block(22,38,105,8,34,'#C5A77A');
+block(46,93,62,32,12,'#C5A77A');
+
+// Physician-scientist command center
+block(140,18,62,32,30,
+  '#17334B','#24677B','#142A3B');
+
+// Three molecular imaging displays
+for(let i=0;i<3;i++){
+  block(141+i*20,20,18,3,48,
+    '#55D9D2','#17334B','#0B1220');
+}
+
+// Bedroom
+block(250,24,105,75,18,'#A18C85');
+block(255,29,45,18,23,'#E7DDD3');
+block(305,29,45,18,23,'#E7DDD3');
+
+// Biomedical engineering studio
+block(240,150,110,30,28,
+  '#17334B','#147D83','#0B1220');
+
+block(250,150,80,4,48,
+  '#55D9D2','#147D83','#17334B');
+
+// Kitchen
+block(12,232,92,23,27,'#687E8C');
+block(12,258,23,48,27,'#687E8C');
+
+// Glamour suite
+block(238,240,78,20,25,
+  '#C5A77A','#775C51','#503E43');
+
+block(243,241,68,3,50,
+  '#E7DDD3','#B99973','#775C51');
+
+// Room descriptions
+const zones = {
+  'Living Room':[
+    55,140,
+    'Ivory lounge, champagne accents, panoramic '+
+    'Manhattan views and integrated executive workspace.'
+  ],
+
+  'Molecular Imaging':[
+    135,65,
+    'Nuclear medicine attending command center: '+
+    'PET/CT, SPECT/CT, quantitative imaging '+
+    'and molecular biomarker visualization.'
+  ],
+
+  'Bedroom':[
+    270,100,
+    'Hotel-inspired private suite with automated '+
+    'curtains and ambient lighting.'
+  ],
+
+  'Engineering Studio':[
+    245,190,
+    'Biomedical engineering workspace for '+
+    'computational modeling, image analysis, '+
+    'AI research and signal processing.'
+  ],
+
+  'Glamour Suite':[
+    265,270,
+    'Illuminated vanity, champagne mirror '+
+    'and curated wardrobe.'
+  ],
+
+  'Kitchen':[
+    35,270,
+    'Contemporary cabinetry, stone surfaces '+
+    'and warm accent lighting.'
+  ]
+};
+
+function showRoom(name){
+  document.querySelector('#info').textContent =
+    name+' · '+zones[name][2];
+
+  document.querySelectorAll('#rooms button')
+    .forEach(b=>{
+      b.classList.toggle(
+        'active',b.textContent===name
+      );
+    });
+
+  if(name==='Molecular Imaging') science('PET/CT');
+  if(name==='Engineering Studio') science('Engineering');
+}
+
+for(const [name,[x,y]] of Object.entries(zones)){
+  const tag = document.createElement('button');
+  tag.className='tag';
+  tag.textContent=name;
+  tag.style.left=x+'px';
+  tag.style.top=y+'px';
+  tag.onclick=()=>showRoom(name);
+  scene.append(tag);
+
+  const button=document.createElement('button');
+  button.textContent=name;
+  button.onclick=()=>showRoom(name);
+  document.querySelector('#rooms').append(button);
+}
+
+function draw(){
+  const responsive=Math.min(
+    1,(environment.clientWidth-30)/480
+  );
+
+  scene.style.transform=
+    `rotateX(56deg)
+     rotateZ(${angle}deg)
+     scale(${scale*responsive})`;
+}
+
+function rotate(amount){
+  angle+=amount;
+  draw();
+}
+
+function zoom(amount){
+  scale=Math.max(.55,Math.min(1.6,scale+amount));
+  draw();
+}
+
+function preset(mode){
+  const backgrounds={
+    Reading:'radial-gradient(ellipse,#17334B,#0B1220)',
+    Evening:'radial-gradient(ellipse,#534038,#0B1220)',
+    Glamour:'radial-gradient(ellipse,#78584E,#201622)',
+    Night:'radial-gradient(ellipse,#101C32,#050810)'
+  };
+
+  environment.style.background=backgrounds[mode];
+  environment.style.filter=
+    mode==='Night'?'brightness(.7)':'';
+
+  document.querySelector('#info').textContent=
+    mode+' mode · Simulated smart lighting activated.';
+}
+
+function resetView(){
+  angle=-35;
+  scale=1;
+  environment.style.background='';
+  environment.style.filter='';
+  draw();
+}
+
+window.addEventListener('resize',draw);
+draw();
+
+// Scientific dashboard
+const profiles={
+  'PET/CT':{
+    metrics:[
+      ['Modality','PET/CT'],
+      ['Analysis','Quantitative'],
+      ['Focus','Biomarkers']
+    ],
+    info:'Explore molecular uptake, metabolic '+
+      'tumor burden and quantitative imaging biomarkers.'
+  },
+
+  'SPECT/CT':{
+    metrics:[
+      ['Modality','SPECT/CT'],
+      ['Analysis','Tomographic'],
+      ['Focus','Functional imaging']
+    ],
+    info:'Explore functional imaging, reconstruction '+
+      'and multimodality image fusion.'
+  },
+
+  'Theranostics':{
+    metrics:[
+      ['Target','PSMA'],
+      ['Platform','SSTR'],
+      ['Research','Dosimetry']
+    ],
+    info:'Explore targeted radiopharmaceutical '+
+      'therapy, response biomarkers and dosimetry.'
+  },
+
+  'Engineering':{
+    metrics:[
+      ['Discipline','BME'],
+      ['Methods','Modeling'],
+      ['Focus','Signal processing']
+    ],
+    info:'Explore computational imaging, '+
+      'reconstruction and biomedical systems.'
+  },
+
+  'AI Research':{
+    metrics:[
+      ['Methods','Machine learning'],
+      ['Domain','Oncology'],
+      ['Focus','Prediction']
+    ],
+    info:'Explore imaging biomarkers, '+
+      'predictive analytics and AI-assisted research.'
+  }
+};
+
+const canvas=document.querySelector('#scan');
+const ctx=canvas.getContext('2d');
+
+function glow(x,y,r){
+  const g=ctx.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,'#FFF3B0');
+  g.addColorStop(.25,'#FFB75E');
+  g.addColorStop(.55,'#D94D83');
+  g.addColorStop(1,'rgba(20,125,131,0)');
+
+  ctx.fillStyle=g;
+  ctx.fillRect(x-r,y-r,r*2,r*2);
+}
+
+function scan(mode){
+  ctx.fillStyle='#080D16';
+  ctx.fillRect(0,0,420,260);
+
+  if(mode==='Engineering'||mode==='AI Research'){
+    ctx.strokeStyle='#294154';
+
+    for(let x=20;x<420;x+=20){
+      ctx.beginPath();
+      ctx.moveTo(x,0);
+      ctx.lineTo(x,260);
+      ctx.stroke();
+    }
+
+    ctx.beginPath();
+    ctx.strokeStyle='#55D9D2';
+    ctx.lineWidth=2;
+
+    for(let x=0;x<420;x++){
+      const y=130+55*Math.sin(x/17)
+        *Math.exp(-Math.abs(x-210)/250);
+      if(x===0) ctx.moveTo(x,y);
+      else ctx.lineTo(x,y);
+    }
+
+    ctx.stroke();
+    ctx.lineWidth=1;
+  } else {
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(210,130,73,103,0,0,Math.PI*2);
+    ctx.clip();
+
+    const g=ctx.createRadialGradient(
+      210,120,10,210,130,105
+    );
+
+    g.addColorStop(0,'#59616C');
+    g.addColorStop(.65,'#343E4A');
+    g.addColorStop(1,'#101923');
+
+    ctx.fillStyle=g;
+    ctx.fillRect(130,20,160,220);
+
+    ctx.fillStyle='#17212C';
+    ctx.beginPath();
+    ctx.ellipse(182,105,22,43,0,0,Math.PI*2);
+    ctx.ellipse(238,105,22,43,0,0,Math.PI*2);
+    ctx.fill();
+
+    glow(210,72,20);
+    glow(190,150,24);
+    glow(230,165,16);
+    glow(210,207,22);
+
+    ctx.restore();
+  }
+
+  ctx.fillStyle='#55D9D2';
+  ctx.font='11px system-ui';
+  ctx.fillText('NEXUS / '+mode,14,20);
+
+  ctx.fillStyle='#A8BDCA';
+  ctx.fillText('SYNTHETIC · RESEARCH',14,246);
+}
+
+function science(mode){
+  const profile=profiles[mode];
+  const metrics=document.querySelector('#metrics');
+  metrics.replaceChildren();
+
+  profile.metrics.forEach(([label,value])=>{
+    const card=document.createElement('div');
+    card.className='metric';
+
+    const small=document.createElement('small');
+    small.textContent=label;
+
+    const strong=document.createElement('strong');
+    strong.textContent=value;
+
+    card.append(small,strong);
+    metrics.append(card);
+  });
+
+  document.querySelector('#scienceInfo').textContent=
+    profile.info;
+
+  scan(mode);
+}
+
+science('PET/CT');
+</script>
+
+</body>
+</html>
